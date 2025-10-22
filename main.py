@@ -8,64 +8,32 @@ import platform
 
 DB_NAME = "log.db"
 
-def init_db():
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS system_log (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp TEXT,
-            cpu REAL,
-            memory REAL,
-            disk REAL,
-            ping_status TEXT,
-            ping_ms REAL
-        )
-    """)
-    conn.commit()
-    conn.close()
+# Define threshold values
+CPU_THRESHOLD = 80.0
+MEM_THRESHOLD = 85.0
+DISK_THRESHOLD = 90.0
 
 def get_system_info():
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    cpu = psutil.cpu_percent(interval=1)
-    memory = psutil.virtual_memory().percent
-    disk = psutil.disk_usage('/').percent
-    ping_status, ping_ms = ping_host("8.8.8.8")
-    return (now, cpu, memory, disk, ping_status, ping_ms)
-
-def ping_host(host):
-    try:
-        param = "-n" if platform.system().lower() == "windows" else "-c"
-        output = subprocess.check_output(["ping", param, "1", host], stderr=subprocess.DEVNULL).decode()
-        ms = parse_ping_time(output)
-        return ("UP", ms)
-    except:
-        return ("DOWN", -1)
-
-def parse_ping_time(output):
-    for line in output.splitlines():
-        if "time=" in line:
-            parts = line.split("time=")
-            if len(parts) > 1:
-                try:
-                    return float(parts[1].split()[0])
-                except ValueError:
-                    return -1
-    return -1
-    
-def insert_log(data):
-    # TODO: Insert one row of system info into SQLite
+    # TODO: Collect system info (timestamp, cpu, memory, disk, ping)
     pass
 
-def show_last_entries(limit=5):
-    # TODO: Retrieve and print the last few records from the database
+def ping_host(host):
+    # TODO: Ping 8.8.8.8 and return ("UP", ms) or ("DOWN", -1)
+    pass
+
+def parse_ping_time(output):
+    # TODO: Extract ping response time from command output
+    pass
+
+def insert_log(data):
+    # TODO: Insert log data into SQLite (reuse Week 7 function)
+    pass
+
+def check_alerts(cpu, memory, disk):
+    # TODO: Print alert messages if any value exceeds its threshold
     pass
 
 if __name__ == "__main__":
-    init_db()
-    for _ in range(5):
-        row = get_system_info()
-        insert_log(row)
-        print("Logged:", row)
-        time.sleep(10)
-    show_last_entries()
+    # TODO: Initialize and log 5 records (every 10 seconds)
+    # For each record, call check_alerts()
+    pass
